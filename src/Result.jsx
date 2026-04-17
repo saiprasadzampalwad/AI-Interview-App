@@ -9,7 +9,7 @@ function Result() {
       <div className="page-shell">
         <section className="empty-state">
           <h2>No report yet</h2>
-          <p>Start an interview first, then come back here for the Gemini feedback report.</p>
+          <p>Start an interview first, then come back here for the OpenAI feedback report.</p>
           <Link className="primary-btn inline-btn" to="/interview">
             Start interview
           </Link>
@@ -43,7 +43,7 @@ function Result() {
         <div className="panel">
           <div className="panel-head">
             <h2>What went well</h2>
-            <p>Strengths Gemini found in your answers.</p>
+            <p>Strengths OpenAI found in your answers.</p>
           </div>
           <ul className="feedback-list">
             {report.strengths.map((item) => (

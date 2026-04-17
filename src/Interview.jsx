@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  MISSING_GEMINI_KEY_MESSAGE,
+  MISSING_API_KEY_MESSAGE,
   generateAnswerSuggestion,
   generateFeedbackReport,
   generateInterviewSession,
@@ -34,7 +34,7 @@ function Interview() {
   const completion = questions.length
     ? Math.round((answeredCount / questions.length) * 100)
     : 0;
-  const isMissingApiKey = error === MISSING_GEMINI_KEY_MESSAGE;
+  const isMissingApiKey = error === MISSING_API_KEY_MESSAGE;
 
   const updateField = (key, value) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -158,7 +158,7 @@ function Interview() {
     <div className="page-shell">
       <section className="interview-hero">
         <div>
-          <span className="eyebrow">Gemini Interview Copilot</span>
+          <span className="eyebrow">Gemini AI Interview Copilot</span>
           <h1>Practice with AI-generated questions, suggestions, and feedback.</h1>
           <p>
             Build a custom mock interview, draft your answers, ask for answer
@@ -376,7 +376,7 @@ function Interview() {
           <div>
             <h3>Ready for the final review?</h3>
             <p>
-              Gemini will score your answers, highlight strengths, and suggest the
+              Gemini AI will score your answers, highlight strengths, and suggest the
               next improvements.
             </p>
           </div>

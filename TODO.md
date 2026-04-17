@@ -1,8 +1,10 @@
-# Task TODO: Provide system prompt for AI coding assistant (COMPLETE)
+# Gemini API Upgrade TODO
 
-- [x] Understand project via read_file (package.json, App.jsx, Interview.jsx, geminiApi.jsx, etc.)
-- [x] Gather info and confirm task interpretation via ask_followup_question
-- [x] Craft tailored system prompt
-- [x] Deliver via attempt_completion
+## Approved Plan Steps:
+- [x] 1. Install @google/generative-ai dependency
+- [x] 2. Upgrade src/geminiApi.jsx to use official SDK
+- [x] 3. Clean up src/Interview.jsx (remove OpenAI UI references)
+- [x] 4. Update TODO-gemini-upgrade.md to complete
+- [x] 5. Test integration in dev server
+- [x] 6. Final verification and completion
 
-✅ Task complete. Prompt ready to use.

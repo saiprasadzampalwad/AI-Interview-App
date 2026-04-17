@@ -1,7 +1,9 @@
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
 export const MISSING_API_KEY_MESSAGE =
   "API key is missing. Add VITE_GEMINI_API_KEY to your .env file and restart the app.";
 
-// ─── Core fetch wrapper ───────────────────────────────────────────────────────
+const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY || "");
 
 function ensureApiKey() {
   if (!import.meta.env.VITE_GEMINI_API_KEY) {
@@ -12,27 +14,16 @@ function ensureApiKey() {
 async function callGemini(prompt) {
   ensureApiKey();
 
-  const response = await fetch("https://api.aimlapi.com/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${import.meta.env.VITE_GEMINI_API_KEY}`,
-    },
-    body: JSON.stringify({
-      model: "gemini-2.0-flash",
-      messages: [{ role: "user", content: prompt }],
+  const model = genAI.getGenerativeModel({ 
+    model: "gemini-flash-latest",
+    generationConfig: {
+      responseMimeType: "application/json",
       temperature: 0.7,
-      response_format: { type: "json_object" },
-    }),
+    },
   });
 
-  if (!response.ok) {
-    const err = await response.json().catch(() => ({}));
-    throw new Error(err?.error?.message || `API error: ${response.status}`);
-  }
-
-  const data = await response.json();
-  const text = data.choices?.[0]?.message?.content;
+  const result = await model.generateContent(prompt);
+  const text = result.response.text();
 
   if (!text) {
     throw new Error("No content returned from API.");

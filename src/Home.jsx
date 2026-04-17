@@ -31,7 +31,7 @@ function Home() {
               <span className="eyebrow">Interview Preparation</span>
               <h1>Practice interviews with a calm, focused AI workspace.</h1>
               <p>
-                Create role-based interview sessions with Gemini, write stronger
+                Create role-based interview sessions with OpenAI, write stronger
                 responses, get instant answer suggestions, and review thoughtful
                 feedback in one clean workflow.
               </p>

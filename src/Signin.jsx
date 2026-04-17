@@ -37,7 +37,7 @@ function Signin() {
             <h2>Return to your interview workspace.</h2>
             <p>
               Continue practicing with tailored questions, answer suggestions,
-              and a cleaner review flow built around Gemini.
+              and a cleaner review flow built around OpenAI.
             </p>
           </div>
 
@@ -53,7 +53,7 @@ function Signin() {
             <p className="auth-kicker">Welcome back</p>
             <h2>Sign in to continue</h2>
             <p className="auth-copy">
-              Access your interview workspace and continue practicing with Gemini.
+              Access your interview workspace and continue practicing with OpenAI.
             </p>
 
             <form onSubmit={handleLogin}>
