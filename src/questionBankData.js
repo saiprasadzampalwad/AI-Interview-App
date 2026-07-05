@@ -48,4 +48,11 @@ export const QUESTION_BANK = [
   { q: "Explain the difference between Docker and a virtual machine.", role: "DevOps", type: "Technical", difficulty: "Intermediate", tags: ["Docker"] },
   { q: "What is CI/CD and why is it important?", role: "DevOps", type: "Technical", difficulty: "Beginner", tags: ["CI/CD"] },
   { q: "How would you troubleshoot a production outage?", role: "DevOps", type: "Technical", difficulty: "Advanced", tags: ["Incident Response"] },
+
+  // Redmi (tagged)
+  { q: "Tell me about a time you improved a consumer-facing product experience (performance, stability, or UX).", role: "Any", type: "Behavioral", difficulty: "Intermediate", tags: ["redmi", "Product", "Customer Experience"] },
+  { q: "How would you diagnose and fix high battery drain reported by users on a smartphone?", role: "Frontend", type: "Technical", difficulty: "Intermediate", tags: ["redmi", "Mobile", "Performance", "Debugging"] },
+  { q: "Design a lightweight feature rollout strategy for a phone app firmware update to minimize user impact.", role: "Fullstack", type: "System Design", difficulty: "Advanced", tags: ["redmi", "Release Engineering", "Scalability"] },
+  { q: "Describe how you would handle a surge of customer complaints about a device issue—what data would you collect and how would you communicate updates?", role: "Any", type: "Behavioral", difficulty: "Advanced", tags: ["redmi", "Customer Support", "Communication"] },
 ];
+
