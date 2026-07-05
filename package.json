@@ -1,16 +1,14 @@
 {
   "name": "ai-interview-app",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "concurrently \"npm run frontend\" \"npm run backend\"",
     "frontend": "vite",
     "backend": "cd backend && npm run dev",
     "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview",
-    "server": "cd backend && npm run dev"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

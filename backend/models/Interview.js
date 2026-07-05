@@ -11,6 +11,8 @@ const interviewSchema = new mongoose.Schema({
   headline: String,
   interviewTone: String,
   prepChecklist: [String],
+  favourite: { type: Boolean, default: false },
+  timeTaken: Number, // seconds
   questions: [{
     id: String,
     question: String,
@@ -18,6 +20,7 @@ const interviewSchema = new mongoose.Schema({
     intent: String,
     answerTip: String,
     answer: String,
+    timeTaken: Number,
     suggestionLoading: Boolean,
     suggestion: {
       suggestion: String,
@@ -43,10 +46,9 @@ const interviewSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 
-interviewSchema.pre('save', function(next) {
+interviewSchema.pre('save', function (next) {
   this.updatedAt = Date.now();
   next();
 });
 
 export default mongoose.model('Interview', interviewSchema);
-

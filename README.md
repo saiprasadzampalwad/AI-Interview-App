@@ -1,114 +1,93 @@
-# AI-Interview-App
+# ⚡ AI Interview App (Enhanced)
 
-An AI interview practice app that generates interview questions and coaching feedback using **Google Gemini** and stores interview sessions in a **MongoDB** backend.
+An AI-powered interview practice platform built with React + Vite (frontend), Node.js + Express + MongoDB (backend), and Google Gemini AI for question generation, coaching, and feedback.
 
----
+## ✨ What's New in This Version
 
-## Features
+- **History page** — every interview is saved, searchable, filterable, with favourites and delete
+- **Dashboard page** — score trends, charts, role breakdown, type breakdown via Recharts
+- **Question Bank** — 30+ curated offline questions by role/type/difficulty, no API needed
+- **Per-question timer** — optional 3-minute countdown per question with visual warning states
+- **Question navigation pills** — jump between questions, see answered status at a glance
+- **Backend persistence** — interviews auto-save to MongoDB after generating a report
+- **Tabbed results page** — Overview / Question-by-Question / Next Steps
+- **Polished UI** — consistent design system, badges, score rings, progress bars
 
-- Generate a full interview session (headline, tone, prep checklist, questions)
-- Candidate answers with coaching suggestions per question
-- Generate a final feedback report
-- Backend CRUD for saved interview sessions
+## 🗂 Project Structure
 
----
+```
+AI-Interview-App/
+├── src/                    # React frontend
+│   ├── App.jsx              # Routes
+│   ├── Header.jsx           # Nav bar
+│   ├── Home.jsx              # Landing page
+│   ├── Signin.jsx / Signup.jsx
+│   ├── Interview.jsx         # Setup + question answering + timer
+│   ├── Result.jsx            # Feedback report (tabbed)
+│   ├── History.jsx           # NEW — past interviews
+│   ├── Dashboard.jsx         # NEW — charts & stats
+│   ├── QuestionBank.jsx      # NEW — offline question library
+│   ├── questionBankData.js   # NEW — static question dataset
+│   ├── geminiApi.jsx         # Gemini AI calls
+│   ├── api.js                 # NEW — backend REST client
+│   └── App.css
+├── backend/
+│   ├── server.js              # Express API (CRUD + stats)
+│   ├── models/Interview.js    # Mongoose schema
+│   └── package.json
+├── package.json
+└── vite.config.js
+```
 
-## Tech Stack
+## 🚀 Setup
 
-- Frontend: **React (Vite)**
-- Backend: **Node.js + Express**
-- Database: **MongoDB (Mongoose)**
-- AI: **Google Generative AI (Gemini)**
+### 1. Install dependencies
 
----
+```bash
+npm install
+cd backend && npm install && cd ..
+```
 
-## Prerequisites
+### 2. Configure environment variables
 
-- Node.js installed
-- MongoDB running locally (`mongodb://localhost:27017`)
-
----
-
-## Environment Variables
-
-### Frontend (.env)
-Create a `.env` file in the repo root (same folder as `package.json`):
-
-```env
+**Frontend** — create `.env` in the project root:
+```
 VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ```
+Get a free key at https://aistudio.google.com/app/apikey
 
-### Backend
-The backend uses `dotenv` as well; in this repo it loads from environment in the backend process. If you keep everything at the root, the frontend `.env` may be sufficient when running from the root, but if needed you can also create:
-
-- `backend/.env`
-
-with the same `VITE_GEMINI_API_KEY` only if your runtime environment requires it.
-
-> Note: the backend in this project currently connects to MongoDB via a fixed connection string in `backend/server.js`.
-
----
-
-## Setup
-
-### 1) Install dependencies
-
-Frontend (repo root):
-
-```bash
-npm install
+**Backend** — create `backend/.env`:
 ```
-
-Backend:
-
-```bash
-cd backend
-npm install
+MONGO_URI=mongodb://localhost:27017/ai-interview-app
+PORT=3001
 ```
+Use a local MongoDB instance, or a free cluster from MongoDB Atlas (atlas.mongodb.com).
 
----
+### 3. Run the app
 
-## Run
-
-### Option A: Run both frontend + backend (recommended)
-
+Run both frontend and backend together:
 ```bash
 npm run dev
 ```
 
-This runs:
-- Frontend: Vite
-- Backend: Express (with nodemon)
-
-### Option B: Run separately
-
-Frontend:
-
+Or separately:
 ```bash
-npm run frontend
+npm run frontend   # Vite dev server on :5173
+npm run backend    # Express API on :3001
 ```
 
-Backend:
+Visit **http://localhost:5173**
 
-```bash
-cd backend
-npm run dev
-```
+## 📝 Notes
 
----
+- The **History** and **Dashboard** pages require the backend + MongoDB to be running. If they're not connected, those pages will show a friendly error with instructions.
+- The **Question Bank** works fully offline — no API key or backend needed.
+- Authentication is local-only (stored in `localStorage`) — no server-side auth, matching the original app design.
+- All AI features (question generation, suggestions, feedback) use the **Gemini 2.0 Flash** model via `@google/generative-ai`.
 
-## Notes / Troubleshooting
+## 🛠 Tech Stack
 
-- If you see an error about a missing Gemini API key, ensure `VITE_GEMINI_API_KEY` exists in the root `.env` and restart the dev server.
-- CORS is configured for `http://localhost:5173`.
-
----
-
-## Project Structure
-
-- `src/`: React pages and AI integration
-- `src/geminiApi.jsx`: Gemini prompt + JSON parsing helpers
-- `src/api.js`: API client for interview CRUD
-- `backend/server.js`: Express server + MongoDB connection
-- `backend/models/Interview.js`: Mongoose schema for interview sessions
-
+- React 19 + React Router 7 + Vite 7
+- Recharts (dashboard charts)
+- Express + Mongoose + MongoDB
+- Google Generative AI SDK (Gemini)
