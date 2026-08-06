@@ -1,14 +1,14 @@
 import { useNavigate, Link } from "react-router-dom";
 
 const FEATURES = [
-  { icon: "🎯", title: "Role-Specific Questions", desc: "Tailored questions for any role, experience level, and tech stack using Gemini AI." },
-  { icon: "⏱️", title: "Timed Sessions", desc: "Built-in per-question timer to simulate real interview pressure." },
-  { icon: "💡", title: "AI Suggestions", desc: "Get instant coaching on each answer — strong points, missing points, and rewrite guidance." },
-  { icon: "📊", title: "Detailed Scoring", desc: "Receive an overall score and per-question feedback with a hiring signal assessment." },
-  { icon: "📁", title: "Interview History", desc: "All your past sessions saved. Filter, review, favourite, and delete anytime." },
-  { icon: "📈", title: "Progress Dashboard", desc: "Track your improvement over time with charts and performance stats." },
-  { icon: "📚", title: "Question Bank", desc: "Browse 100+ curated questions by role, type, and difficulty — even offline." },
-  { icon: "🔐", title: "Local Auth", desc: "Simple sign-up and login stored locally — no server needed for accounts." },
+  { icon: "🎯", title: "Role-Specific Intelligence", desc: "Tailored questions for any role, experience level, or job description using Gemini 3.5 Flash AI." },
+  { icon: "⏱️", title: "Smart Timed Sessions", desc: "Built-in per-question timers to simulate real tech interview pressure and pacing." },
+  { icon: "⭐", title: "STAR Method Assistant", desc: "Interactive STAR framework builder to structure behavioral & technical answers cleanly." },
+  { icon: "🔊", title: "AI Text-to-Speech Voice", desc: "Listen to questions read out loud with natural voice speech synthesis." },
+  { icon: "📊", title: "Hiring Signal Scoring", desc: "Overall hiring score, detailed breakdown, strengths, and actionable improvements." },
+  { icon: "📝", title: "PDF & Markdown Export", desc: "Download full feedback reports as PDF documents or Markdown files for offline review." },
+  { icon: "📈", title: "Progress Dashboard", desc: "Skill strength radar charts, average scores, and role breakdown statistics." },
+  { icon: "🗄️", title: "MongoDB Cloud Persistence", desc: "All user accounts, sessions, and history stored safely on MongoDB." },
 ];
 
 function Home() {
@@ -23,25 +23,25 @@ function Home() {
         <div className="home-hero-content">
           {isLoggedIn ? (
             <>
-              <span className="eyebrow">Welcome back</span>
-              <h1>Hello, {username} 👋</h1>
-              <p>Pick up where you left off. Start a new practice session, review past interviews, or check your dashboard.</p>
-              <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap", marginTop: "18px" }}>
-                <button className="start-btn" onClick={() => navigate("/interview")}>Start Practice →</button>
-                <Link className="signin" to="/dashboard">View Dashboard</Link>
-                <Link className="signin" to="/history">View History</Link>
+              <span className="eyebrow">✨ Welcome back, Candidate</span>
+              <h1 className="gradient-text">Hello, {username} 👋</h1>
+              <p>Ready to master your next technical interview? Pick up where you left off, practice custom job descriptions, or analyze your progress dashboard.</p>
+              <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap", marginTop: "24px" }}>
+                <button className="start-btn" onClick={() => navigate("/interview")}>⚡ Start Practice Session →</button>
+                <Link className="ghost-btn" to="/dashboard">📊 View Dashboard</Link>
+                <Link className="ghost-btn" to="/history">📁 Interview History</Link>
               </div>
             </>
           ) : (
             <>
-              <span className="eyebrow">AI-Powered Interview Practice</span>
-              <h1>Ace your next tech interview</h1>
+              <span className="eyebrow">🚀 Gemini AI Interview Copilot</span>
+              <h1 className="gradient-text">Ace your next tech interview with confidence</h1>
               <p>
-                Practice with a Gemini AI interviewer. Get tailored questions, real-time suggestions, per-question scores, and a full feedback report — all in one clean workflow.
+                Practice with a Gemini-powered AI interviewer. Get tailored questions from job descriptions, real-time STAR suggestions, speech question reading, and instant feedback reports.
               </p>
-              <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap", marginTop: "18px" }}>
+              <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap", marginTop: "24px" }}>
                 <button className="start-btn" onClick={() => navigate("/signup")}>Get Started Free →</button>
-                <Link className="signin" to="/signin">Sign In</Link>
+                <Link className="ghost-btn" to="/signin">Sign In to Account</Link>
               </div>
             </>
           )}
@@ -49,21 +49,30 @@ function Home() {
       </section>
 
       {/* Stats strip */}
-      <div style={{ display: "flex", gap: "20px", justifyContent: "center", flexWrap: "wrap", padding: "8px 0 36px" }}>
-        {[["100+", "Practice Questions"], ["5", "Interview Types"], ["AI", "Instant Feedback"], ["Free", "No Sign-up Cost"]].map(([val, label]) => (
-          <div key={label} style={{ textAlign: "center", padding: "18px 28px", background: "rgba(255,255,255,0.85)", border: "1px solid rgba(255,255,255,0.75)", borderRadius: "20px", boxShadow: "var(--shadow-sm)" }}>
-            <div style={{ fontSize: "1.8rem", fontWeight: 800, letterSpacing: "-0.03em", color: "var(--brand)" }}>{val}</div>
-            <div style={{ fontSize: "0.82rem", color: "var(--muted)", marginTop: "2px" }}>{label}</div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "16px", padding: "12px 0 40px" }}>
+        {[
+          ["100+", "Curated Tech Questions", "🎯"],
+          ["Gemini AI", "Real-Time Feedback", "⚡"],
+          ["STAR", "Answer Structuring", "⭐"],
+          ["MongoDB", "Cloud Persistence", "🗄️"],
+        ].map(([val, label, icon]) => (
+          <div key={label} className="stat-card-glass">
+            <div style={{ fontSize: "1.6rem", marginBottom: "4px" }}>{icon}</div>
+            <div style={{ fontSize: "1.6rem", fontWeight: 800, letterSpacing: "-0.03em", color: "var(--brand)" }}>{val}</div>
+            <div style={{ fontSize: "0.82rem", color: "var(--muted)", marginTop: "2px", fontWeight: 600 }}>{label}</div>
           </div>
         ))}
       </div>
 
       <section className="features">
-        <h2>Everything you need to prepare</h2>
+        <div style={{ textAlign: "center", marginBottom: "36px" }}>
+          <span className="eyebrow">Engineered for Success</span>
+          <h2 style={{ fontSize: "2.2rem", letterSpacing: "-0.03em", margin: "10px 0 0" }}>Everything you need to prepare</h2>
+        </div>
         <div className="feature-grid">
           {FEATURES.map((f) => (
-            <article className="feature-card" key={f.title}>
-              <div className="feature-icon">{f.icon}</div>
+            <article className="feature-card-modern" key={f.title}>
+              <div className="feature-icon-badge">{f.icon}</div>
               <h3>{f.title}</h3>
               <p>{f.desc}</p>
             </article>
@@ -72,26 +81,29 @@ function Home() {
       </section>
 
       {/* How it works */}
-      <section style={{ padding: "10px 0 60px" }}>
-        <h2 style={{ fontSize: "1.9rem", letterSpacing: "-0.03em", marginBottom: "28px" }}>How it works</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "20px" }}>
+      <section style={{ padding: "20px 0 60px" }}>
+        <div style={{ textAlign: "center", marginBottom: "36px" }}>
+          <span className="eyebrow">4 Simple Steps</span>
+          <h2 style={{ fontSize: "2.2rem", letterSpacing: "-0.03em", margin: "10px 0 0" }}>How it works</h2>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px" }}>
           {[
-            ["1", "Sign Up", "Create your free local account in seconds."],
-            ["2", "Set Up Interview", "Choose your role, difficulty, and focus areas."],
-            ["3", "Answer Questions", "Write answers and get AI coaching per question."],
-            ["4", "Get Report", "Receive full score, strengths, improvements, and next steps."],
+            ["1", "Sign Up Free", "Create your candidate profile backed by MongoDB cloud storage."],
+            ["2", "Set Up Session", "Paste target job descriptions, select role, difficulty, and focus areas."],
+            ["3", "Answer & Practice", "Listen to questions with TTS, write using STAR templates, or use voice input."],
+            ["4", "Get Full Report", "Receive detailed scores, strengths, PDF/Markdown export, and next steps."],
           ].map(([num, title, desc]) => (
-            <div key={num} style={{ background: "rgba(255,255,255,0.88)", border: "1px solid rgba(255,255,255,0.75)", borderRadius: "22px", padding: "24px", boxShadow: "var(--shadow-sm)" }}>
-              <div style={{ width: "40px", height: "40px", borderRadius: "12px", background: "linear-gradient(135deg, var(--brand), var(--brand-deep))", color: "white", display: "grid", placeItems: "center", fontWeight: 800, fontSize: "1.1rem", marginBottom: "14px" }}>{num}</div>
-              <h3 style={{ margin: "0 0 6px", fontSize: "1rem" }}>{title}</h3>
+            <div key={num} className="step-card-modern">
+              <div className="step-number">{num}</div>
+              <h3 style={{ margin: "12px 0 6px", fontSize: "1.05rem" }}>{title}</h3>
               <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.92rem", lineHeight: 1.65 }}>{desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <footer className="footer">
-        <p>© 2026 AI Interview Preparation Platform · Built with Gemini AI</p>
+      <footer className="footer" style={{ textAlign: "center", borderTop: "1px solid var(--line)", paddingTop: "28px" }}>
+        <p>© 2026 Saiprasad Zampalwad · AI Interview Preparation Platform · Powered by Gemini AI &amp; MongoDB</p>
       </footer>
     </div>
   );

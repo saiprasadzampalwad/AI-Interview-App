@@ -57,8 +57,9 @@ Create ${formData.questionCount} interview questions for:
 - Interview type: ${formData.interviewType}
 - Focus areas: ${formData.focusAreas || "General fundamentals"}
 - Difficulty: ${formData.difficulty}
+${formData.jobDescription ? `- Target Job Description / Resume context: ${formData.jobDescription}` : ""}
 
-Keep the questions practical, varied, and realistic.
+Keep the questions practical, varied, and realistic. Tailor questions specifically to the target role and job description if provided.
 `;
   const parsed = parseJsonResponse(await callGemini(prompt));
   return {

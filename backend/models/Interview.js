@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 
 const interviewSchema = new mongoose.Schema({
+  userId: { type: String, index: true },
   role: String,
   experience: String,
   company: String,

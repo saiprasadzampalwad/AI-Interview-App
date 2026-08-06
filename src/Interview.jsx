@@ -17,6 +17,7 @@ const initialForm = {
   focusAreas: "",
   difficulty: "Intermediate",
   questionCount: 5,
+  jobDescription: "",
 };
 
 const QUESTION_TIME = 180; // seconds per question default
@@ -40,6 +41,8 @@ function Interview() {
   const [timeLeft, setTimeLeft] = useState(QUESTION_TIME);
   const [sessionStarted, setSessionStarted] = useState(false);
   const [listeningId, setListeningId] = useState(null);
+  const [speakingId, setSpeakingId] = useState(null);
+
   const timerRef = useRef(null);
   const questionRefs = useRef([]);
   const recognitionRef = useRef(null);
@@ -70,6 +73,44 @@ function Interview() {
   const updateAnswer = (id, value) =>
     setQuestions((c) => c.map((q) => (q.id === id ? { ...q, answer: value } : q)));
 
+  // ── Text to Speech Question Reader ───────────────────────────────────────
+  const handleSpeakQuestion = (id, text) => {
+    if (!("speechSynthesis" in window)) {
+      alert("Text-to-speech is not supported in your browser.");
+      return;
+    }
+    if (speakingId === id) {
+      window.speechSynthesis.cancel();
+      setSpeakingId(null);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.95;
+    utterance.pitch = 1;
+    utterance.onend = () => setSpeakingId(null);
+    utterance.onerror = () => setSpeakingId(null);
+    setSpeakingId(id);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  // ── STAR Method Answer Inserter ──────────────────────────────────────────
+  const handleInsertStarTemplate = (id) => {
+    const starTemplate = `[Situation]: Describe the context or challenge...
+[Task]: Explain your responsibility...
+[Action]: Detailed steps you took to address it...
+[Result]: Concrete metrics or outcome achieved...`;
+
+    setQuestions((c) =>
+      c.map((q) => {
+        if (q.id !== id) return q;
+        const currentText = q.answer.trim();
+        const newText = currentText ? `${currentText}\n\n${starTemplate}` : starTemplate;
+        return { ...q, answer: newText };
+      })
+    );
+  };
+
   // ── Voice answer via Web Speech API ──────────────────────────────────────
   const handleVoice = (questionId) => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -77,13 +118,11 @@ function Interview() {
       alert("Your browser doesn't support voice input. Try Chrome or Edge.");
       return;
     }
-    // Stop if already listening to this question
     if (listeningId === questionId) {
       recognitionRef.current?.stop();
       setListeningId(null);
       return;
     }
-    // Stop any existing session
     recognitionRef.current?.stop();
 
     const recognition = new SpeechRecognition();
@@ -185,7 +224,6 @@ function Interview() {
       let savedId = null;
       let backendSaved = false;
 
-      // Try to save to backend first
       try {
         const saved = await createInterview({
           role: form.role, experience: form.experience, company: form.company,
@@ -201,8 +239,6 @@ function Interview() {
         console.warn("Backend save failed, falling back to local storage:", backendErr.message);
       }
 
-      // Always save locally too, so History/Dashboard work even without a backend.
-      // This local copy is the source of truth for the offline fallback list.
       const localId = savedId || `local_${Date.now()}`;
       const payload = {
         _id: localId,
@@ -218,7 +254,6 @@ function Interview() {
       };
 
       localStorage.setItem("latestInterviewReport", JSON.stringify(payload));
-
       const existingList = JSON.parse(localStorage.getItem("localInterviews") || "[]");
       existingList.unshift(payload);
       localStorage.setItem("localInterviews", JSON.stringify(existingList.slice(0, 200)));
@@ -324,7 +359,16 @@ function Interview() {
               </select>
             </label>
             <label className="full-span">Focus Areas
-              <textarea value={form.focusAreas} placeholder="React, APIs, system design, communication..." onChange={(e) => updateField("focusAreas", e.target.value)} style={{ minHeight: "80px" }} />
+              <textarea value={form.focusAreas} placeholder="React, APIs, system design, communication..." onChange={(e) => updateField("focusAreas", e.target.value)} style={{ minHeight: "70px" }} />
+            </label>
+            <label className="full-span">
+              🎯 Paste Target Job Description or Resume (Optional)
+              <textarea
+                value={form.jobDescription}
+                placeholder="Paste key responsibilities or resume skills to generate ultra-tailored questions..."
+                onChange={(e) => updateField("jobDescription", e.target.value)}
+                style={{ minHeight: "85px" }}
+              />
             </label>
           </div>
 
@@ -359,6 +403,7 @@ function Interview() {
             <h2>Session Overview</h2>
             <p>Your interview details and prep tips.</p>
           </div>
+
           <div className="session-summary">
             <h3 style={{ margin: "0 0 6px" }}>{session?.headline || "Your interview details will appear here."}</h3>
             <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.93rem" }}>{session?.interviewTone || "Generate questions to see the session tone."}</p>
@@ -366,8 +411,9 @@ function Interview() {
           <div className="checklist" style={{ marginTop: "16px" }}>
             {(session?.prepChecklist || [
               "Enter your role and experience level.",
-              "Add topics you want to practice.",
-              "Use suggestions if you need help drafting answers.",
+              "Paste a job description for tailored questions.",
+              "Use STAR template to structure behavioral answers.",
+              "Listen to questions with AI Voice Reader.",
               "Review your feedback report after completing all questions.",
             ]).map((item) => (
               <div key={item} className="checklist-item">
@@ -409,7 +455,20 @@ function Interview() {
               </div>
             </div>
 
-            <h3 style={{ margin: "0 0 6px", fontSize: "1.05rem", lineHeight: 1.5 }}>{item.question}</h3>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px" }}>
+              <h3 style={{ margin: "0 0 6px", fontSize: "1.05rem", lineHeight: 1.5, flex: 1 }}>{item.question}</h3>
+              {/* TTS Voice button */}
+              <button
+                type="button"
+                className={speakingId === item.id ? "primary-btn" : "ghost-btn"}
+                style={{ fontSize: "0.8rem", padding: "6px 12px", whiteSpace: "nowrap" }}
+                onClick={(e) => { e.stopPropagation(); handleSpeakQuestion(item.id, item.question); }}
+                title="Read question out loud"
+              >
+                {speakingId === item.id ? "🔊 Stop Voice" : "🔊 Listen"}
+              </button>
+            </div>
+
             <p className="question-intent">{item.intent}</p>
 
             <div className="tip-box">
@@ -417,10 +476,23 @@ function Interview() {
               <p style={{ margin: 0 }}>{item.answerTip}</p>
             </div>
 
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "12px 0 6px" }}>
+              <label style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--muted)" }}>Your Answer:</label>
+              <button
+                type="button"
+                className="ghost-btn"
+                style={{ fontSize: "0.78rem", padding: "4px 10px", color: "var(--brand)" }}
+                onClick={(e) => { e.stopPropagation(); handleInsertStarTemplate(item.id); }}
+                title="Insert STAR method format guide"
+              >
+                ⭐ Insert STAR Template
+              </button>
+            </div>
+
             <textarea
               className="answer-box"
               value={item.answer}
-              placeholder="Write your answer here..."
+              placeholder="Write your answer here or click '⭐ Insert STAR Template'..."
               onChange={(e) => updateAnswer(item.id, e.target.value)}
             />
 
