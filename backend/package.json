@@ -1,6 +1,7 @@
 {
   "name": "ai-interview-app-backend",
   "version": "2.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "start": "node server.js",

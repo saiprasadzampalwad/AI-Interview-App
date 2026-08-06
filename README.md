@@ -31,15 +31,7 @@ An AI-powered technical interview preparation platform built with **React + Vite
 
 ---
 
-## 🦄 Ponytail Engineering Skill Integration
 
-This workspace adopts the **Ponytail** engineering principles ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)) configured in `.agents/skills/ponytail/SKILL.md`:
-- **YAGNI**: Write the minimum necessary code to fulfill user requirements reliably.
-- **Reuse Existing Patterns**: Prefer standard utilities and CSS variables.
-- **Native Platform Features**: Leverage browser native Web APIs (Web Speech, Web Storage, Fetch) over unnecessary npm packages.
-- **Non-Negotiable Safety**: Maintain input validation, error handling, and data safety.
-
----
 
 ## 🗂 Project Structure
 
@@ -65,9 +57,7 @@ AI-Interview-App/
 │   │   ├── User.js            # Mongoose User Schema
 │   │   └── Interview.js       # Mongoose Interview Schema (with userId)
 │   └── package.json
-├── .agents/
-│   ├── AGENTS.md              # Workspace Ponytail Rules
-│   └── skills/ponytail/       # Ponytail Agent Skill
+
 ├── package.json
 └── vite.config.js
 ```
@@ -120,3 +110,9 @@ Open your browser to **http://localhost:5173**!
 - **Backend**: Node.js, Express, Mongoose, MongoDB.
 - **AI**: Google Generative AI SDK (`@google/generative-ai` - Gemini 3.5 Flash).
 - **Web APIs**: Web Speech API (`SpeechSynthesis` & `SpeechRecognition`), Web Storage API.
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE). See the [LICENSE](LICENSE) file for details.
